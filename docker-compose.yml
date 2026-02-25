@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agentbus
+      POSTGRES_PASSWORD: agentbus
+      POSTGRES_DB: agentbus
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentbus"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+  agentbus:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AGENTBUS_DATABASE_URL: postgresql+asyncpg://agentbus:agentbus@db:5432/agentbus
+      AGENTBUS_AGENT_TTL_SECONDS: "60"
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

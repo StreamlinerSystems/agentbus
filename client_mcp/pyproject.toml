@@ -1,0 +1,21 @@
+[project]
+name = "agentbus-client"
+version = "0.1.0"
+description = "Claude Code MCP plugin for agentbus"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "mcp[cli]>=1.7",
+    "httpx>=0.28",
+    "pydantic-settings>=2.7",
+]
+
+[project.scripts]
+agentbus-client = "agentbus_client.mcp_plugin:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentbus_client"]
